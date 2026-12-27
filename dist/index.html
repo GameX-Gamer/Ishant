@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5EBD8" />
+    <title>ISHANT.EXE — Unauthorized Investigation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CprVYt6B.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PQnL8g_t.css">
+  </head>
+  <body>
+    <div id="app" aria-live="polite">
+      <!-- Persistent minimal chrome -->
+      <header id="hud" class="hud" hidden>
+        <div class="hud__left">
+          <button type="button" class="hud__brand" id="hud-home" aria-label="Return to prologue">
+            <span class="hud__dot"></span>
+            <span class="hud__title">ISHANT.EXE</span>
+          </button>
+          <span class="hud__chapter" id="hud-chapter">PROLOGUE</span>
+        </div>
+
+        <nav class="hud__progress" id="hud-progress" aria-label="Chapter progress"></nav>
+
+        <div class="hud__right">
+          <button type="button" class="hud__sound" id="hud-sound" aria-pressed="false" aria-label="Toggle sound effects">
+            <span class="hud__sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="hud-sound-label">MUTED</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main active scene stage -->
+      <main id="stage" class="stage"></main>
+
+      <!-- Transition overlay layer -->
+      <div id="transition-layer" class="transition-layer" aria-hidden="true"></div>
+
+      <!-- Toast / notification rail -->
+      <div id="toast-rail" class="toast-rail" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Modal / Overlay root (cart drawer, fullscreen video player, checkout receipt) -->
+      <div id="overlay-root" class="overlay-root"></div>
+
+      <!-- Subtle film/paper grain -->
+      <div class="grain-overlay" aria-hidden="true"></div>
+    </div>
+
+  </body>
+</html>
