@@ -1,0 +1,40 @@
+:root {
+  /* Brand Palette */
+  --orange: #ff5a36;
+  --lime: #b7f34a;
+  --blue: #4968ff;
+  --yellow: #ffcb45;
+  --cream: #f5ebd8;
+  --ink: #242329;
+
+  /* Muted Emotional Variants */
+  --cream-soft: #f2e8d6;
+  --orange-muted: #d97a63;
+  --blue-muted: #7084c9;
+  --ink-soft: #4e4a52;
+
+  /* Typography */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-label: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-script: 'Caveat', 'Comic Sans MS', cursive;
+
+  /* Borders & Brutalist Shadows */
+  --border: 3px solid var(--ink);
+  --border-thin: 2px solid var(--ink);
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-hard-lg: 10px 10px 0 var(--ink);
+  --shadow-hard-sm: 4px 4px 0 var(--ink);
+
+  /* Layout */
+  --hud-h: 64px;
+  --ease-punch: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-Layers */
+  --z-stage: 1;
+  --z-hud: 40;
+  --z-toast: 70;
+  --z-overlay: 90;
+  --z-transition: 120;
+  --z-grain: 150;
+}
