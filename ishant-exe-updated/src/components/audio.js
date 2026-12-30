@@ -81,8 +81,15 @@ class SoundEngine {
   /* ----------------------------------------------------------------------
    * COZY BACKGROUND AMBIENT LOOP
    * -------------------------------------------------------------------- */
+  /** Pause the background music while a video is playing */
+  holdBg(hold) {
+    this.bgHeld = hold;
+    if (hold) this.stopBg();
+    else this.startBg();
+  }
+
   startBg() {
-    if (!this.enabled) return;
+    if (!this.enabled || this.bgHeld) return;
     const track = (this.scene === 'finale' && CONFIG.audio.finaleTrack) || CONFIG.audio.bgMusic;
     if (track) {
       if (!this.bgEl) {

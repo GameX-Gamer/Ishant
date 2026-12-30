@@ -66,6 +66,9 @@ class CartStore {
     if (!product) {
       return { ok: false, reason: 'Product not found.' };
     }
+    if (product.soldOut) {
+      return { ok: false, reason: `${product.name} is out of stock.` };
+    }
     const current = this.getQty(id);
     if (current >= product.stock) {
       return { ok: false, reason: `Only ${product.stock} in stock! Already in your bag.` };
@@ -178,7 +181,7 @@ class CartStore {
         this.items = new Map(
           data.items.filter(([id, qty]) => {
             const p = this.getProduct(id);
-            return p && Number.isInteger(qty) && qty > 0 && qty <= p.stock;
+            return p && !p.soldOut && Number.isInteger(qty) && qty > 0 && qty <= p.stock;
           })
         );
       }

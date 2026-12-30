@@ -43,7 +43,7 @@ npm.cmd run preview
 5. **Chapter 04 — The Memories** — Calm, warm 4-stop drop-off route (`Ishant → Rudra → रोशन → GX Art`) with editorial photo placeholder slots.
 6. **Chapter 05 — Bhai Ki Dukaan™** — Interactive single-session shop:
    - Starting balance: **500 IC** (Ishant Coins, fictional)
-   - **6 gifts** totaling **500 IC** exact (so Ishant can buy EVERYTHING!):
+   - **6 gifts** totaling **500 IC** exact (Memory Book is out of stock):
      1. *Certified Baketi Sticker Pack* — `100 IC`
      2. *Ishant's Own Edit* — `150 IC` (unlocks an **inline playable video thumbnail** right on the card + fullscreen icon & share ending!)
      3. *Emergency Chocolate Supply* — `50 IC`
@@ -77,3 +77,7 @@ Open **`src/config.js`** to edit:
 - **Audio:** Muted by default. Procedural Web Audio API sound effects activate only when toggled on via the visible sound button.
 - **Accessibility:** Supports `prefers-reduced-motion`, touch-friendly controls (no hover-only secrets), and Escape-key dismissal for drawers/modals.
 - **Placeholder content:** Real friend photos, video edit, and personal joke details inside `src/config.js` are clearly marked placeholders ready to be swapped in.
+
+## Publish on GitHub Pages
+
+Run `npm run build`, commit everything including `docs/`, then in the repo open Settings → Pages → Deploy from a branch → `main` / `/docs`.

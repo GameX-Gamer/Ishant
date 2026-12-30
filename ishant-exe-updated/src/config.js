@@ -265,7 +265,7 @@ export const CONFIG = {
     currency: 'IC',
     currencyName: 'ISHANT COINS',
     startingBalance: 500,
-    tagline: 'NO REAL MONEY. NO REAL RETURNS. BUY EVERYTHING WITH 500 IC.',
+    tagline: 'NO REAL MONEY. NO REAL RETURNS. 500 IC. SPEND WISELY.',
     /**
      * Exact total across all 6 gifts = 100 + 150 + 50 + 150 + 50 + 0 = 500 IC!
      * Ishant can buy literally EVERYTHING with his 500 IC balance.
@@ -328,6 +328,7 @@ export const CONFIG = {
         id: 'memory-book',
         code: 'ITEM-04',
         name: 'Classified Memory Book',
+        soldOut: true,
         price: 150,
         stock: 1,
         type: 'physical',
@@ -378,8 +379,8 @@ export const CONFIG = {
   video: {
     title: "ISHANT'S OWN EDIT",
     subtitle: 'CLASSIFIED REEL // 2026',
-    src: '', // e.g. './assets/videos/ishant-edit.mp4'
-    poster: '', // e.g. './assets/images/edit-poster.jpg'
+    src: './assets/videos/ishant-edit.mp4',
+    poster: './assets/images/edit-poster.jpg',
     shareUrl: 'https://example.com/ishant-edit',
     whatsappMessage:
       'Oye gang! Dekho ISHANT.EXE se mera official edit unlock hua hai 💀🔥',

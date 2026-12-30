@@ -11,6 +11,16 @@ function fmtTime(sec) {
   return `${m}:${String(rem).padStart(2, '0')}`;
 }
 
+/** Puts a video in true full screen (falls back to the iPhone player). */
+function goFullscreen(video) {
+  if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+  else if (video.webkitEnterFullscreen && video.readyState > 0) video.webkitEnterFullscreen();
+}
+
+function exitFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
 /**
  * Builds the WhatsApp share link containing the configured share URL.
  */
@@ -224,6 +234,14 @@ export function createInlineThumbPlayer({ onFullscreen }) {
   if (hasRealVideo) {
     const video = wrap.querySelector('.thumb-player__video');
     video.addEventListener('timeupdate', () => updateUI(video.currentTime, video.duration || 0));
+    video.addEventListener('play', () => {
+      setPlayingState(true);
+      sound.holdBg(true);
+    });
+    video.addEventListener('pause', () => {
+      setPlayingState(false);
+      sound.holdBg(false);
+    });
     video.addEventListener('ended', () => {
       setPlayingState(false);
       onFullscreen?.({ startAtEnd: true });
@@ -234,7 +252,10 @@ export function createInlineThumbPlayer({ onFullscreen }) {
       seek: (pct) => {
         if (video.duration) video.currentTime = video.duration * pct;
       },
-      destroy: () => video.pause()
+      destroy: () => {
+        video.pause();
+        sound.holdBg(false);
+      }
     };
   } else {
     const canvas = wrap.querySelector('.thumb-player__canvas');
@@ -282,7 +303,8 @@ export function createInlineThumbPlayer({ onFullscreen }) {
     sound.play('click');
     controller.pause();
     setPlayingState(false);
-    onFullscreen?.({ startAtEnd: false });
+    const at = wrap.querySelector('video')?.currentTime || 0;
+    onFullscreen?.({ startAtEnd: false, fullscreen: true, at });
   });
 
   return { element: wrap, destroy: () => controller.destroy() };
@@ -292,7 +314,7 @@ export function createInlineThumbPlayer({ onFullscreen }) {
  * Opens the full cinematic video player overlay modal with play/pause,
  * progress scrubbing, ending share card, WhatsApp share link, and conditional download.
  */
-export function openFullscreenVideoPlayer({ startAtEnd = false } = {}) {
+export function openFullscreenVideoPlayer({ startAtEnd = false, fullscreen = false, at = 0 } = {}) {
   const root = document.getElementById('overlay-root');
   const hasRealVideo = Boolean(CONFIG.video.src);
   const backdrop = document.createElement('div');
@@ -355,6 +377,7 @@ export function openFullscreenVideoPlayer({ startAtEnd = false } = {}) {
         </div>
         <span class="video-modal__time">0:00 / 0:00</span>
         <button type="button" class="btn btn--sm btn--orange" data-act="skip-end">END SCREEN</button>
+        ${hasRealVideo ? '<button type="button" class="btn btn--sm btn--yellow" data-act="full">FULL SCREEN ⛶</button>' : ''}
       </div>
     </div>
   `;
@@ -389,7 +412,17 @@ export function openFullscreenVideoPlayer({ startAtEnd = false } = {}) {
   if (hasRealVideo) {
     const video = backdrop.querySelector('.video-modal__video');
     video.addEventListener('timeupdate', () => updateTime(video.currentTime, video.duration || 0));
-    video.addEventListener('ended', showEnd);
+    video.addEventListener('ended', () => {
+      exitFullscreen();
+      showEnd();
+    });
+    video.addEventListener('play', () => sound.holdBg(true));
+    video.addEventListener('pause', () => sound.holdBg(false));
+    if (at) video.addEventListener('loadedmetadata', () => (video.currentTime = at), { once: true });
+    backdrop.querySelector('[data-act="full"]').addEventListener('click', () => {
+      controller.play();
+      goFullscreen(video);
+    });
     video.addEventListener('play', () => {
       playing = true;
       playBtn.textContent = 'PAUSE';
@@ -412,7 +445,10 @@ export function openFullscreenVideoPlayer({ startAtEnd = false } = {}) {
       seekPct: (pct) => {
         if (video.duration) video.currentTime = video.duration * pct;
       },
-      destroy: () => video.pause()
+      destroy: () => {
+        video.pause();
+        sound.holdBg(false);
+      }
     };
   } else {
     const canvas = backdrop.querySelector('.video-modal__canvas');
@@ -495,6 +531,9 @@ export function openFullscreenVideoPlayer({ startAtEnd = false } = {}) {
   });
 
   if (!startAtEnd) {
-    requestAnimationFrame(() => controller.play());
+    // Called straight from the tap, so the browser allows sound and full screen
+    controller.play();
+    const video = backdrop.querySelector('video');
+    if (fullscreen && video) goFullscreen(video);
   }
 }

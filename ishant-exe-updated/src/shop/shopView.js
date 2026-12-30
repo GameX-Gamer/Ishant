@@ -164,8 +164,8 @@ export function renderShop(container, { goTo }) {
   const checkoutBtn = container.querySelector('#shop-checkout-btn');
 
   const mountProducts = () => {
-    // Cleanup previous inline player if re-mounting
-    if (activeThumbPlayer) {
+    // Keep the inline player alive across re-mounts so buying doesn't restart the video
+    if (activeThumbPlayer && !cart.hasProduct('edit')) {
       activeThumbPlayer.destroy();
       activeThumbPlayer = null;
     }
@@ -180,14 +180,14 @@ export function renderShop(container, { goTo }) {
       const canAfford = cart.getRemainingBalance() >= product.price;
 
       const card = document.createElement('article');
-      card.className = 'product-card';
+      card.className = product.soldOut ? 'product-card is-soldout' : 'product-card';
       card.style.setProperty('--card-accent', product.accent);
 
       card.innerHTML = `
         <div class="product-card__media" data-media="${product.id}">
           ${isVideoUnlocked ? '' : `<span class="product-card__tag">${product.tag}</span>`}
           <span class="product-card__stock ${outOfStock ? 'is-out' : ''}">
-            ${outOfStock ? 'IN BAG • 0 LEFT' : `STOCK: ${product.stock - qty}`}
+            ${product.soldOut ? 'OUT OF STOCK' : outOfStock ? 'IN BAG • 0 LEFT' : `STOCK: ${product.stock - qty}`}
           </span>
           ${isVideoUnlocked ? '' : productArtwork(product)}
         </div>
@@ -216,9 +216,11 @@ export function renderShop(container, { goTo }) {
                 ? `<button type="button" class="btn btn--sm btn--blue" data-fullvideo="${product.id}">FULLSCREEN ↗</button>`
                 : `<button type="button" class="btn btn--sm ${
                     outOfStock ? 'btn--lime' : 'btn--orange'
-                  }" data-add="${product.id}" ${cart.locked || outOfStock || !canAfford ? 'disabled' : ''}>
+                  }" data-add="${product.id}" ${product.soldOut || cart.locked || outOfStock || !canAfford ? 'disabled' : ''}>
                     ${
-                      cart.locked
+                      product.soldOut
+                        ? 'OUT OF STOCK'
+                        : cart.locked
                         ? 'LOCKED'
                         : outOfStock
                         ? 'BOUGHT ✓'
@@ -237,7 +239,7 @@ export function renderShop(container, { goTo }) {
       // If Ishant bought "Ishant's Own Edit", swap the thumbnail immediately for the live inline video player!
       if (isVideoUnlocked) {
         const mediaEl = card.querySelector(`[data-media="${product.id}"]`);
-        activeThumbPlayer = createInlineThumbPlayer({
+        activeThumbPlayer ||= createInlineThumbPlayer({
           onFullscreen: (opts) => openFullscreenVideoPlayer(opts)
         });
         mediaEl.appendChild(activeThumbPlayer.element);
@@ -285,12 +287,12 @@ export function renderShop(container, { goTo }) {
     const lines = cart.getLineItems();
     liveReceiptEl.innerHTML = `
       <div class="shop__live-receipt-head">
-        <span>LIVE RECEIPT (${lines.length} / ${shop.products.length} ITEMS)</span>
+        <span>LIVE RECEIPT (${lines.length} / ${shop.products.filter((x) => !x.soldOut).length} ITEMS)</span>
         <span>${cart.getTotalCost()} ${shop.currency} SPENT • ${cart.getRemainingBalance()} ${shop.currency} LEFT</span>
       </div>
       ${
         lines.length === 0
-          ? `<div style="font-size:0.9rem;color:var(--ink-soft);">Click <strong>BUY</strong> on any gift above — your balance and receipt update instantly. (500 IC buys EVERYTHING, and Hari Patti 🌿 is FREE!)</div>`
+          ? `<div style="font-size:0.9rem;color:var(--ink-soft);">Click <strong>BUY</strong> on any gift above — your balance and receipt update instantly. (Hari Patti 🌿 is FREE!)</div>`
           : lines
               .map(
                 (item) => `
@@ -431,12 +433,12 @@ export function renderShop(container, { goTo }) {
     const lines = cart.getLineItems();
     liveReceiptEl.innerHTML = `
       <div class="shop__live-receipt-head">
-        <span>LIVE RECEIPT (${lines.length} / ${shop.products.length} ITEMS)</span>
+        <span>LIVE RECEIPT (${lines.length} / ${shop.products.filter((x) => !x.soldOut).length} ITEMS)</span>
         <span>${cart.getTotalCost()} ${shop.currency} SPENT • ${cart.getRemainingBalance()} ${shop.currency} LEFT</span>
       </div>
       ${
         lines.length === 0
-          ? `<div style="font-size:0.9rem;color:var(--ink-soft);">Click <strong>BUY</strong> on any gift above — your balance and receipt update instantly. (500 IC buys EVERYTHING, and Hari Patti 🌿 is FREE!)</div>`
+          ? `<div style="font-size:0.9rem;color:var(--ink-soft);">Click <strong>BUY</strong> on any gift above — your balance and receipt update instantly. (Hari Patti 🌿 is FREE!)</div>`
           : lines
               .map(
                 (item) => `
